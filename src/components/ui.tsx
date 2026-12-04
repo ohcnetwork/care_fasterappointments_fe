@@ -1,26 +1,49 @@
 // Class strings and markup copied from care_fe so the host's stylesheet styles them.
 
 const BUTTON_BASE =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-gray-950 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 dark:focus-visible:ring-gray-300 aria-invalid:border-red-500 aria-invalid:ring-red-500/20 h-9 px-4 py-2";
+  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md not-in-data-[slot=button-group]:rounded-squircle-lg border border-transparent bg-clip-padding text-sm font-semibold tracking-wide outline-0 select-none shrink-0 transition touch-action-manipulation [-webkit-tap-highlight-color:transparent] group/button [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive";
 
-export const BUTTON_OUTLINE = `${BUTTON_BASE} border border-gray-400 bg-white shadow-sm hover:bg-gray-100 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800 dark:hover:text-gray-50`;
+const BUTTON_SIZE_DEFAULT =
+  "h-(--button-height) px-(--button-padding-x) [--button-height:--spacing(12)] [--button-padding-x:--spacing(4.5)] md:[--button-height:--spacing(10)] md:[--button-padding-x:--spacing(3.5)] has-data-[icon=inline-start]:pl-3 has-data-[icon=inline-end]:pr-3 in-data-[slot=button-group]:rounded-[min(var(--radius-md),10px)]";
 
-export const BUTTON_PRIMARY = `${BUTTON_BASE} bg-primary-700 text-white shadow-sm hover:bg-primary-700/90 dark:bg-primary-100 dark:text-primary-900 dark:hover:bg-primary-100/90`;
+const BUTTON_SIZE_ICON =
+  "h-(--button-size) w-(--button-size) [--button-size:--spacing(12)] md:[--button-size:--spacing(10)]";
+
+export const BUTTON_PRIMARY = `${BUTTON_BASE} ${BUTTON_SIZE_DEFAULT} text-shadow-xs text-shadow-primary-950/75 dark:text-shadow-primary-200/50 border-primary-950/90 dark:border-primary-900 bg-primary text-primary-foreground shadow-md shadow-primary/50 dark:shadow-background hover:bg-primary/90 not-disabled:inset-shadow-2xs not-disabled:inset-shadow-primary-200/30 dark:not-disabled:inset-shadow-2xs dark:not-disabled:inset-shadow-primary-200/80 [:active,[data-pressed]]:bg-primary/80 [:active,[data-pressed]]:inset-shadow-sm [:active,[data-pressed]]:inset-shadow-primary-800 dark:[:active,[data-pressed]]:inset-shadow-sm dark:[:active,[data-pressed]]:inset-shadow-primary-800 [:disabled,:active,[data-pressed]]:shadow-none`;
+
+export const BUTTON_OUTLINE = `${BUTTON_BASE} ${BUTTON_SIZE_DEFAULT} border-border border-stronger-border bg-muted-background shadow-md hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground [:active,[data-pressed]]:bg-muted/80 [:active,[data-pressed]]:inset-shadow-sm [:active,[data-pressed]]:inset-shadow-neutral-400/50 dark:[:active,[data-pressed]]:inset-shadow-neutral-950/80 [:disabled,:active,[data-pressed]]:shadow-none dark:border-input dark:bg-input/30 dark:hover:bg-input/50`;
+
+export const BUTTON_GHOST_ICON = `${BUTTON_BASE} ${BUTTON_SIZE_ICON} hover:bg-muted-background hover:text-foreground aria-expanded:bg-muted [:active,[data-pressed]]:bg-muted dark:hover:bg-muted [:active,[data-pressed]]:bg-muted/90 [:active,[data-pressed]]:inset-shadow-sm [:active,[data-pressed]]:inset-shadow-neutral-400/40 dark:[:active,[data-pressed]]:inset-shadow-neutral-950/80`;
+
+const KBD_BASE =
+  "border border-b-2 h-5 w-fit min-w-5 gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 pointer-events-none inline-flex items-center justify-center select-none";
+
+const KBD_VARIANTS = {
+  default:
+    "bg-muted bg-radial-[at_50%_75%] from-muted-background via-soft-background to-strong-background to-90% border-strong-border text-soft-foreground dark:text-muted-foreground",
+  primary:
+    "bg-primary bg-radial-[at_50%_75%] from-green-500/40 via-green-500/20 to-green-500/10 to-90% border-primary-950/60 dark:border-primary-700 text-primary-foreground",
+} as const;
 
 // The host's global shortcut handler clicks the button containing the badge with the matching id.
 export function ShortcutBadge({
   actionId,
   label,
+  variant = "default",
 }: {
   actionId: string;
   label: string;
+  // "primary" inside a primary button.
+  variant?: keyof typeof KBD_VARIANTS;
 }) {
   return (
-    <div
+    <kbd
+      data-slot="kbd"
+      data-variant={variant}
       data-shortcut-id={actionId}
-      className="h-5 min-w-5 flex justify-center px-1 rounded border font-medium text-xs bg-linear-to-b from-white to-gray-200 border-gray-200 text-gray-700"
+      className={`${KBD_BASE} ${KBD_VARIANTS[variant]}`}
     >
       {label}
-    </div>
+    </kbd>
   );
 }

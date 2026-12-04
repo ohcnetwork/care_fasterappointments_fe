@@ -163,12 +163,16 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
               {canCreateInvoice && (
                 <button
                   type="button"
-                  className={`${BUTTON_PRIMARY} shadow ml-2`}
+                  className={`${BUTTON_PRIMARY} ml-2`}
                   disabled={creatingInvoice}
                   onClick={() => createInvoice()}
                 >
                   {t("fasterappointments__create_and_issue_invoice")}
-                  <ShortcutBadge actionId="enter-action" label="ENTER" />
+                  <ShortcutBadge
+                    actionId="enter-action"
+                    label="ENTER"
+                    variant="primary"
+                  />
                 </button>
               )}
               {printEnabled && !pendingPayment && appointmentInvoice && (
@@ -188,11 +192,15 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
               {pendingPayment && appointmentInvoice && (
                 <button
                   type="button"
-                  className={`${BUTTON_PRIMARY} shadow ml-2`}
+                  className={`${BUTTON_PRIMARY} ml-2`}
                   onClick={() => setSheetInvoice(appointmentInvoice)}
                 >
                   {t("collect_payment")}
-                  <ShortcutBadge actionId="enter-action" label="ENTER" />
+                  <ShortcutBadge
+                    actionId="enter-action"
+                    label="ENTER"
+                    variant="primary"
+                  />
                 </button>
               )}
             </div>
