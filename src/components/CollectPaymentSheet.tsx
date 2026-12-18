@@ -36,6 +36,7 @@ interface Props {
   facilityId: string;
   invoice: Invoice;
   onClose: () => void;
+  onPaid?: () => void;
 }
 
 const PAYMENT_METHODS = [
@@ -146,6 +147,7 @@ export default function CollectPaymentSheet({
   facilityId,
   invoice,
   onClose,
+  onPaid,
 }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -283,6 +285,7 @@ export default function CollectPaymentSheet({
         queryClient.invalidateQueries({ queryKey: [key] });
       }
       onClose();
+      onPaid?.();
     } catch {
       toast.error(t("fasterappointments__payment_failed"));
       setBusy(false);
@@ -527,7 +530,6 @@ export default function CollectPaymentSheet({
                         <ArrowBigUp /> + ENTER
                       </>
                     }
-                    variant="primary"
                   />
                 </button>
               </div>

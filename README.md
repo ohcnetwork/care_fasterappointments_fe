@@ -79,6 +79,7 @@ Build-time plugins from `REACT_ENABLED_APPS` are read-only, but `config` from th
 | `redirect_to_invoice`                 | boolean    | `false` | Open the invoice's `/pay` page after the invoice is issued. Takes precedence over the in-page payment sheet.      |
 | `collect_payment_on_appointment_page` | boolean    | `false` | Open the payment sheet on the appointment page after booking, and show the pending bar until the invoice is paid. |
 | `print_invoice_on_appointment_page`   | boolean    | `false` | Show the Print Invoice button in the bottom bar.                                                                  |
+| `print_appointment_after_payment`     | boolean    | `false` | Open the appointment's `/print` page after a payment is recorded in the appointment-page sheet.                   |
 | `mark_balanced_on_full_payment`       | boolean    | `false` | Auto-mark an invoice as balanced when a payment recorded in the host's own payment sheet covers it in full.       |
 | `payment_methods`                     | string[]   | all     | Payment methods offered in the appointment-page sheet. Codes: `cash`, `ddpo` (direct deposit), `ccca` (credit card), `debc` (debit card), `chck` (check), `cdac` (credit account). |
 

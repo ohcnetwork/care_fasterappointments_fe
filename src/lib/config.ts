@@ -6,6 +6,7 @@ interface FlowConfig {
   mark_balanced_on_full_payment?: boolean;
   collect_payment_on_appointment_page?: boolean;
   print_invoice_on_appointment_page?: boolean;
+  print_appointment_after_payment?: boolean;
   payment_methods?: string[];
 }
 

@@ -1,4 +1,9 @@
-import { type ComponentType, useEffect, useRef } from "react";
+import { ArrowBigUp } from "lucide-react";
+import { type ComponentType, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
+
+import { ShortcutBadge } from "./ui";
 
 interface ResourceState {
   resource_type: string;
@@ -19,16 +24,48 @@ const storageKey = (facilityId: string, type: string) =>
 
 function readStored(facilityId: string, type: string): unknown | null {
   try {
-    return JSON.parse(localStorage.getItem(storageKey(facilityId, type)) ?? "null");
+    return JSON.parse(
+      localStorage.getItem(storageKey(facilityId, type)) ?? "null",
+    );
   } catch {
     return null;
   }
+}
+
+// The Confirm Appointment button lives in the host, so a badge is mounted into it from outside.
+function useConfirmButtonBadgeHost(label: string) {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const slot = document.createElement("span");
+    slot.className = "contents";
+
+    const attach = () => {
+      const button = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((b) => b.textContent?.trim().startsWith(label));
+      if (button && slot.parentElement !== button) button.appendChild(slot);
+    };
+
+    setHost(slot);
+    attach();
+    const observer = new MutationObserver(attach);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      slot.remove();
+    };
+  }, [label]);
+
+  return host;
 }
 
 export default function ScheduleResourceSelector({
   __base: Base,
   ...props
 }: Props) {
+  const { t } = useTranslation();
+  const badgeHost = useConfirmButtonBadgeHost(t("confirm_appointment"));
   const { facilityId, selectedResource, setSelectedResource } = props;
   const type = selectedResource.resource_type;
   const restoredFor = useRef<string | null>(null);
@@ -53,5 +90,21 @@ export default function ScheduleResourceSelector({
     }
   }, [facilityId, type, selectedResource.resource]);
 
-  return Base ? <Base {...props} /> : null;
+  return (
+    <>
+      {Base ? <Base {...props} /> : null}
+      {badgeHost &&
+        createPortal(
+          <ShortcutBadge
+            actionId="submit-action"
+            label={
+              <>
+                <ArrowBigUp /> + ENTER
+              </>
+            }
+          />,
+          badgeHost,
+        )}
+    </>
+  );
 }

@@ -216,6 +216,14 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
             facilityId={facilityId}
             invoice={sheetInvoice}
             onClose={() => setSheetInvoice(null)}
+            onPaid={() => {
+              if (!getFlowConfig().print_appointment_after_payment) return;
+              const patientId = path?.match(/\/patient\/([^/]+)\//)?.[1];
+              if (patientId)
+                navigateTo({
+                  href: `/facility/${facilityId}/patient/${patientId}/appointments/${appointmentId}/print`,
+                });
+            }}
           />
         </Suspense>
       )}
