@@ -174,7 +174,6 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
                   <ShortcutBadge
                     actionId="enter-action"
                     label="ENTER"
-                    variant="primary"
                   />
                 </button>
               )}
@@ -202,7 +201,6 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
                   <ShortcutBadge
                     actionId="enter-action"
                     label="ENTER"
-                    variant="primary"
                   />
                 </button>
               )}
