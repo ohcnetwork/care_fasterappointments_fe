@@ -2,6 +2,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as RadioGroup from "@radix-ui/react-radio-group";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowBigUp,
   Banknote,
   BanknoteArrowUp,
   CreditCard,
@@ -520,8 +521,12 @@ export default function CollectPaymentSheet({
                     t("record_payment")
                   )}
                   <ShortcutBadge
-                    actionId="enter-action"
-                    label="ENTER"
+                    actionId="submit-action"
+                    label={
+                      <>
+                        <ArrowBigUp /> + ENTER
+                      </>
+                    }
                     variant="primary"
                   />
                 </button>

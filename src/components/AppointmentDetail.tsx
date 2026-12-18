@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { navigate, usePath, useQueryParams } from "raviger";
+import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import {
@@ -36,8 +36,11 @@ const handled = new Set<string>();
 export default function AppointmentDetail({ __base: Base, ...props }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const path = usePath();
-  const [{ showSuccess }] = useQueryParams();
+  const navigateTo = useNavigate();
+  const path = useLocation({ select: (l) => l.pathname });
+  const { showSuccess } = useSearch({ strict: false }) as {
+    showSuccess?: unknown;
+  };
   const [sheetInvoice, setSheetInvoice] = useState<Invoice | null>(null);
   const facilityId = path?.match(/^\/facility\/([^/]+)\//)?.[1];
   const { appointmentId } = props;
@@ -77,14 +80,14 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
       const flowConfig = getFlowConfig();
       if (flowConfig.redirect_to_invoice) {
         const sourceUrl = `/facility/${facilityId}/patient/${patientId}/appointments/${appointmentId}`;
-        navigate(
-          `/facility/${facilityId}/billing/invoices/${invoice.id}/pay?sourceUrl=${encodeURIComponent(sourceUrl)}`,
-        );
+        navigateTo({
+          href: `/facility/${facilityId}/billing/invoices/${invoice.id}/pay?sourceUrl=${encodeURIComponent(sourceUrl)}`,
+        });
       } else if (flowConfig.collect_payment_on_appointment_page) {
         setSheetInvoice(invoice);
       }
     },
-    [facilityId, appointmentId, queryClient, t],
+    [facilityId, appointmentId, queryClient, navigateTo, t],
   );
 
   const { mutate: createInvoice, isPending: creatingInvoice } = useMutation({
@@ -180,7 +183,7 @@ export default function AppointmentDetail({ __base: Base, ...props }: Props) {
                   href={`/facility/${facilityId}/billing/invoice/${appointmentInvoice.id}/print`}
                   onClick={(e) => {
                     e.preventDefault();
-                    navigate(e.currentTarget.getAttribute("href")!);
+                    navigateTo({ href: e.currentTarget.getAttribute("href")! });
                   }}
                   className={`${BUTTON_OUTLINE} ml-2`}
                 >
